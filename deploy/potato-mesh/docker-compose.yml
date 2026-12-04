@@ -43,8 +43,25 @@ services:
       TX_ENABLED: "0"
       TX_ANNOUNCE: "0"
 
+  # Optional individual-credential gateway. Start with:
+  # docker compose --profile volunteer-gateway up -d volunteer-gateway
+  volunteer-gateway:
+    build: ./volunteer-gateway
+    restart: unless-stopped
+    profiles: ["volunteer-gateway"]
+    environment:
+      DATABASE_PATH: /data/credentials.sqlite3
+      UPSTREAM_URL: http://web:41447
+      UPSTREAM_API_TOKEN: ${API_TOKEN:?Set API_TOKEN in .env}
+      MAX_BODY_BYTES: ${GATEWAY_MAX_BODY_BYTES:-5242880}
+    ports:
+      - "127.0.0.1:41448:41448"
+    volumes:
+      - volunteer_gateway_data:/data
+
 volumes:
   potatomesh_data:
   potatomesh_config:
   potatomesh_logs:
   potatomesh_pages:
+  volunteer_gateway_data:

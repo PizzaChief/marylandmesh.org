@@ -34,6 +34,42 @@ dashboard API, but each needs secure access to the API token. For a public
 volunteer program, plan separate credentials or another ingestion gateway
 before distributing a shared token broadly.
 
+## Optional volunteer authentication gateway
+
+The `volunteer-gateway` Compose profile adds a separate service on
+`127.0.0.1:41448`. It accepts individual volunteer bearer credentials and
+forwards only the PotatoMesh ingestion `POST` routes (`/api/nodes`,
+`/api/positions`, `/api/telemetry`, `/api/messages`, `/api/neighbors`,
+`/api/traces`, `/api/waypoints`, and `/api/ingestors`) to the web service,
+replacing the volunteer token with the server-side `API_TOKEN`. It does not
+modify the existing web service or ingestor profile. The upstream write routes
+and bearer-token contract are documented in the upstream
+[PotatoMesh API documentation](https://github.com/l5yth/potato-mesh).
+
+To build and start the gateway after reviewing the host's reverse proxy:
+
+1. Copy `volunteer-gateway/` with this deployment directory.
+2. Start it with `docker compose --profile volunteer-gateway up -d volunteer-gateway`.
+3. Add a dedicated HTTPS hostname such as `ingest.marylandmesh.org` to the
+   existing reverse proxy and route it to `127.0.0.1:41448`. Restrict this
+   hostname to the gateway. The supplied repository does not contain the
+   reverse-proxy or Cloudflare configuration, so apply the matching route in
+   the actual host configuration before issuing credentials.
+4. Issue a credential with
+   `docker compose --profile volunteer-gateway exec volunteer-gateway python /app/gateway.py issue "Observer label"`.
+   The token is printed once. Deliver it privately to that volunteer.
+5. Revoke a credential with
+   `docker compose --profile volunteer-gateway exec volunteer-gateway python /app/gateway.py revoke CREDENTIAL_ID`.
+   List credential IDs, labels, and status with
+   `docker compose --profile volunteer-gateway exec volunteer-gateway python /app/gateway.py list`.
+
+The gateway stores only SHA-256 digests of random individual tokens in the
+`volunteer_gateway_data` volume. Back up that volume as part of service
+operations. Do not route the volunteer hostname to the dashboard, publish
+port 41448 directly, or include `.env`/the master token in a volunteer package.
+This is an opt-in local implementation; validate it in staging before exposing
+the hostname publicly.
+
 ## Website link
 
 The MarylandMesh website links its map and coverage navigation to
