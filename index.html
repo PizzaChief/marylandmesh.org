@@ -173,6 +173,30 @@
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { transition:none!important; } }
     @media(prefers-reduced-motion:reduce) { .firmware-highlight { animation:none; } }
     @media(max-width:640px) { .hero { min-height:330px; background-position:57% center; } .hero-inner { padding-block:54px 72px; } .hero h1 { font-size:clamp(36px,10vw,54px); } .network-choices { grid-template-columns:1fr; margin-top:-34px; } .network-choice { padding:20px; } .choice-features { margin-inline:-20px; } .choice-copy { min-height:0; } .support-grid { grid-template-columns:1fr; padding-top:18px; } .links-card { grid-column:auto; } .setting-grid strong { font-size:13px; } }
+    @media(max-width:640px) {
+      .network-choices { gap:16px; }
+      .network-choice { min-height:0; padding:16px; }
+      .choice-heading { gap:10px; }
+      .network-mark { width:clamp(58px,18vw,76px); height:58px; }
+      .choice-heading h2 { font-size:clamp(28px,8.5vw,38px); line-height:1.05; }
+      .choice-copy { margin:12px 0 16px; font-size:16px; line-height:1.4; text-align:left; }
+      .choice-features { grid-template-columns:repeat(2,minmax(0,1fr)); margin:8px -16px 16px; }
+      .choice-features a { min-height:68px; padding:9px 6px; border-bottom:1px solid rgba(255,74,223,.42); font-size:13px; }
+      .choice-features a:nth-child(2n) { border-right:0; }
+      .choice-features a:last-child { border:0; }
+      .mesh-settings { padding:10px; }
+      .mesh-settings h3 { font-size:11px; }
+      .setting-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .setting-grid div { min-height:58px; padding:7px 4px; border-right:1px solid rgba(98,244,244,.48); border-bottom:1px solid rgba(98,244,244,.3); }
+      .setting-grid div:nth-child(2n) { border-right:0; }
+      .setting-grid div:last-child:nth-child(odd) { grid-column:1 / -1; border-right:0; }
+      .setting-grid div:last-child { border-bottom:0; }
+      .setting-grid span { font-size:11px; }
+      .setting-grid strong { font-size:clamp(11px,3.4vw,13px); white-space:normal; overflow-wrap:anywhere; }
+      .settings-note { font-size:11px; text-align:left; }
+      .choice-cta { min-height:50px; padding:11px 9px; font-size:clamp(9px,2.8vw,11px); line-height:1.3; }
+    }
+    @media(max-width:360px) { .network-choice { padding:14px; } .choice-features { margin-inline:-14px; } .mesh-settings { padding:8px; } }
   </style>
 </head>
 <body>
