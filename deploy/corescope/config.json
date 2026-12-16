@@ -1,0 +1,38 @@
+{
+  "mqttSources": [
+    {
+      "name": "maryland-observers",
+      "broker": "mqtt://localhost:1883",
+      "topics": [
+        "meshcore/+/+/packets",
+        "meshcore/#"
+      ],
+      "region": "BWI"
+    }
+  ],
+  "defaultRegion": "BWI",
+  "mapDefaults": {
+    "center": [
+      39.0,
+      -76.7
+    ],
+    "zoom": 8
+  },
+  "regions": {
+    "BWI": "Maryland"
+  },
+  "map": {
+    "tiles": {
+      "darkDefault": "openfreemap-dark",
+      "lightDefault": "openfreemap-liberty",
+      "providers": {
+        "carto": {
+          "enabled": false
+        },
+        "openfreemap": {
+          "enabled": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+services:
+  corescope:
+    image: ghcr.io/kpa-clawbot/corescope:v3.20.1
+    container_name: marylandmesh-corescope
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:41449:3000"
+      - "127.0.0.1:41883:1883"
+    volumes:
+      - ./data:/app/data
+      - ./config.json:/app/data/config.json:ro
+    environment:
+      DISABLE_CADDY: "true"
+      DISABLE_MOSQUITTO: "false"
+      CORESCOPE_URL: "https://meshcore.marylandmesh.org"
+    networks:
+      potato-mesh:
+        aliases:
+          - corescope
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  potato-mesh:
+    external: true
+    name: potato-mesh_default
