@@ -164,6 +164,17 @@
     .links-card a:hover { background:rgba(98,244,244,.08); }
     .support-card>.button { border-radius:22px; }
     .meshcore-choice .button.pink.choice-cta { border:2px solid #ff5be2; color:#fff; background:linear-gradient(180deg,#ff35dc,#cf00b9); box-shadow:0 0 14px rgba(255,54,220,.85),0 0 28px rgba(255,54,220,.35),inset 0 1px 2px rgba(255,255,255,.5); }
+    .meshcore-uplink { margin-top:14px; border:1px solid rgba(255,91,226,.55); border-radius:10px; background:rgba(6,4,18,.62); }
+    .meshcore-uplink summary { padding:12px 14px; cursor:pointer; color:#ff9dec; font:700 11px Orbitron,sans-serif; letter-spacing:.04em; }
+    .meshcore-uplink summary:focus-visible { outline:3px solid var(--pink); outline-offset:2px; }
+    .meshcore-uplink[open] summary { border-bottom:1px solid rgba(255,74,223,.3); }
+    .meshcore-uplink-body { padding:13px 14px 14px; color:#f0e5f1; font-size:15px; line-height:1.4; }
+    .meshcore-uplink-body p { margin:0 0 10px; }
+    .meshcore-uplink-body ol { margin:8px 0 12px; padding-left:20px; }
+    .meshcore-uplink-body li { margin:4px 0; }
+    .meshcore-uplink-body code { color:#fff; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .meshcore-uplink-body pre { max-width:100%; margin:10px 0 12px; padding:11px; overflow-x:auto; border:1px solid rgba(255,74,223,.35); border-radius:6px; background:#050510; color:#ffe9fc; font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .meshcore-uplink-body a { color:#ff9dec; text-decoration:underline; text-underline-offset:3px; }
     .meshtastic-choice .button.primary { border:2px solid #60ff9c; color:#052310; background:linear-gradient(180deg,#55ff8c,#00df62); box-shadow:0 0 14px rgba(57,244,134,.85),0 0 28px rgba(57,244,134,.34),inset 0 1px 2px rgba(255,255,255,.6); }
     .meshtastic-choice .button.primary:hover { background:#8dffb7; }
     @media(max-width:1100px) {
@@ -228,6 +239,23 @@
         <p class="choice-copy">A separate LoRa messaging network with its own firmware, apps, and repeaters. Explore the Maryland MeshCore map, then use the official guides to join the network.</p>
         <div class="choice-features"><a href="https://meshcore.io/docs" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌁</span>Repeaters</a><a href="https://meshcore.io/docs" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▤</span>Guides</a><a href="https://meshcore.marylandmesh.org/#/map" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span>Maryland map</a><a href="faq.html#meshcore-comparison"><span aria-hidden="true">◇</span>Compare</a></div>
         <a class="button pink choice-cta" href="https://meshcore.marylandmesh.org/#/map" target="_blank" rel="noopener noreferrer">OPEN MARYLAND MESHCORE MAP <span aria-hidden="true">→</span></a>
+        <details class="meshcore-uplink">
+          <summary>Help the Maryland MeshCore map grow</summary>
+          <div class="meshcore-uplink-body">
+            <p>Have a Wi-Fi-connected MeshCore observer? Send the packets it hears to the Maryland map. This reports observed traffic; it does not bridge the MeshCore and Meshtastic networks.</p>
+            <ol>
+              <li>In the observer’s remote admin command screen, choose an MQTT slot that is free on your device. These commands use slot 1.</li>
+              <li>Paste the settings below. <code>BWI</code> tags the reports for Maryland’s map.</li>
+            </ol>
+            <pre><code>set mqtt.iata BWI
+set mqtt1.preset custom
+set mqtt1.server mqtt.marylandmesh.org
+set mqtt1.port 443
+set mqtt1.audience mqtt.marylandmesh.org</code></pre>
+            <p>After it connects, <code>get mqtt.status</code> should show <code>custom (ok)</code>. On a Heltec V3 without PSRAM, only two MQTT slots can be active at once. If slot 1 is your unused analyzer feed, this replaces it and leaves slot 2 on MeshMapper.</p>
+            <p>No shared password is needed. The observer signs in with its own device identity. <a href="https://meshcore.marylandmesh.org/#/map" target="_blank" rel="noopener noreferrer">View the Maryland MeshCore map ↗</a></p>
+          </div>
+        </details>
       </article>
       <article class="network-choice meshtastic-choice" id="meshtastic" aria-labelledby="meshtastic-title">
         <svg class="card-waves" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 72 C40 36 92 30 146 64 S252 108 305 73 S410 38 464 70 S560 108 620 61"/><path d="M-20 89 C38 54 97 49 151 81 S250 126 310 90 S414 55 470 87 S565 125 620 78"/><path d="M-20 106 C41 72 103 66 157 98 S257 144 315 108 S417 73 476 104 S568 142 620 95"/><path d="M-20 123 C43 89 108 83 162 115 S261 160 321 124 S423 90 481 121 S570 159 620 112"/><path d="M-20 140 C45 106 112 100 168 132 S267 177 327 141 S427 107 486 138 S573 176 620 129"/><path d="M-20 157 C47 123 118 117 174 149 S273 194 333 158 S432 124 492 155 S576 193 620 146"/><path d="M-20 174 C49 140 123 134 180 166 S278 211 339 175 S438 141 498 172 S578 210 620 163"/></svg>
