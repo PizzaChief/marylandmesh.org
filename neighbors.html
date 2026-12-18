@@ -13,9 +13,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Find Meshtastic community groups in Delaware, Pennsylvania, and Virginia near Maryland.">
   <title>Neighbors | Maryland Mesh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; color: #d9f4ff; background: #030a16; font-family: "Rajdhani", "Trebuchet MS", Arial, sans-serif; letter-spacing: .03em; }
@@ -45,20 +42,27 @@
     @media (max-width: 750px) { header { align-items: flex-start; flex-direction: column; } .brand img { width: 260px; max-width: 80vw; } nav { gap: 12px 16px; } main { padding: 24px 16px 44px; } .hero { padding: 24px; } }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html"><img src="maryland-mesh-logo.png" alt="Maryland Mesh home"></a>
+  <header class="topbar"><div class="head wrap"><a class="brand" href="index.html" aria-label="Maryland Mesh home">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 64 58" fill="none"><g stroke="#ff465b" stroke-width="2.8" stroke-linecap="round"><path d="M25 13a10 10 0 0 0 0 14M20 9a16 16 0 0 0 0 22M39 13a10 10 0 0 1 0 14M44 9a16 16 0 0 1 0 22"/></g><g stroke="#eaf4f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="9" r="2.4" fill="#00e4f0" stroke="none"/><path d="M32 13 20 49M32 13l12 36M24 38h16M22 45h20M28 26h8M32 14v35"/></g><path d="M18 51h28" stroke="#eaf4f5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="brand-copy"><strong>MARYLAND<span>MESH</span>.ORG</strong><small>MARYLAND COMMUNITY MESH NETWORK</small></span>
+      <span class="brand-divider" aria-hidden="true"></span>
+    </a>
     <nav aria-label="Main navigation">
-      <a href="index.html">HOME</a>
-      <a href="get-started.html">GET STARTED</a>
-      <a href="node-settings.html">NODE SETTINGS</a>
-      <a href="https://monitor.marylandmesh.org/" target="_blank" rel="noopener noreferrer">MARYLAND LIVE MAP ↗</a>
-      <a href="neighbors.html" aria-current="page">NEIGHBORS</a>
-      <a href="faq.html">FAQ</a>
-      <a href="mailto:contact@marylandmesh.org">CONTACT</a>
+      <a href="index.html" data-page="index.html">Home</a>
+      <a href="index.html#meshtastic">Meshtastic</a>
+      <a href="index.html#meshcore">MeshCore</a>
+      <details class="nav-dropdown" data-page="node-settings.html"><summary>MD Settings</summary><div class="nav-menu"><a href="node-settings.html" data-page="node-settings.html">Meshtastic MD Settings</a><a href="index.html#meshcore">MeshCore MD Settings</a></div></details>
+      <a href="index.html#network-maps">Maps</a>
+      <a href="index.html#infrastructure">Infrastructure</a>
+      <a href="community-observer.html" data-page="community-observer.html">Observer</a>
+      <a href="neighbors.html" data-page="neighbors.html" aria-current="page">Neighbors</a>
+      <a href="faq.html" data-page="faq.html">FAQ</a>
+      <a class="nav-cta" href="get-started.html" data-page="get-started.html">Get Started <span aria-hidden="true">→</span></a>
     </nav>
-  </header>
+  </div></header>
 
   <main>
     <section class="hero">
@@ -109,8 +113,6 @@
     <aside class="callout">These groups are listed in the <a href="https://meshtastic.org/docs/community/local-groups/" target="_blank" rel="noopener noreferrer">official Meshtastic Local Groups directory ↗</a>. Group links and activity can change; check with each community for current settings and ways to participate.</aside>
   </main>
 
-  <footer>MARYLAND MESH · COMMUNITY-POWERED · OPEN KNOWLEDGE
-    <p class="trademark-note">Meshtastic® and the Meshtastic logo are trademarks of Meshtastic LLC. Maryland Mesh is an independent community site and is not affiliated with or endorsed by the Meshtastic project. <a href="https://meshtastic.org/docs/legal/licensing-and-trademark/" target="_blank" rel="noopener noreferrer">Trademark details</a>.</p>
-  </footer>
+  <footer class="site-footer"><div class="wrap"><p class="footer-label">MARYLAND COMMUNITY NETWORK · COMMUNITY-POWERED · LONG RANGE</p><p class="footer-note">Meshtastic® and the Meshtastic logo are trademarks of Meshtastic LLC. Maryland Mesh is an independent community site and is not affiliated with or endorsed by the Meshtastic project. <a href="https://meshtastic.org/docs/legal/licensing-and-trademark/" target="_blank" rel="noopener noreferrer">Trademark details</a>.</p></div></footer>
 </body>
 </html>

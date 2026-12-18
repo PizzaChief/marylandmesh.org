@@ -13,9 +13,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Answers about Maryland Mesh, Meshtastic, MeshCore, repeater hosting, radio settings, coverage, and privacy.">
   <title>FAQ | Maryland Mesh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; color: #d9f4ff; background: #030a16; font-family: "Rajdhani", "Trebuchet MS", Arial, sans-serif; letter-spacing: .03em; }
@@ -48,20 +45,27 @@
     .trademark-note a { color: #55f5fa; }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html"><img src="maryland-mesh-logo.png" alt="Maryland Mesh home"></a>
+  <header class="topbar"><div class="head wrap"><a class="brand" href="index.html" aria-label="Maryland Mesh home">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 64 58" fill="none"><g stroke="#ff465b" stroke-width="2.8" stroke-linecap="round"><path d="M25 13a10 10 0 0 0 0 14M20 9a16 16 0 0 0 0 22M39 13a10 10 0 0 1 0 14M44 9a16 16 0 0 1 0 22"/></g><g stroke="#eaf4f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="9" r="2.4" fill="#00e4f0" stroke="none"/><path d="M32 13 20 49M32 13l12 36M24 38h16M22 45h20M28 26h8M32 14v35"/></g><path d="M18 51h28" stroke="#eaf4f5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="brand-copy"><strong>MARYLAND<span>MESH</span>.ORG</strong><small>MARYLAND COMMUNITY MESH NETWORK</small></span>
+      <span class="brand-divider" aria-hidden="true"></span>
+    </a>
     <nav aria-label="Main navigation">
-      <a href="index.html">HOME</a>
-      <a href="get-started.html">GET STARTED</a>
-      <a href="node-settings.html">NODE SETTINGS</a>
-      <a href="https://monitor.marylandmesh.org/" target="_blank" rel="noopener noreferrer">MARYLAND LIVE MAP ↗</a>
-      <a href="neighbors.html">NEIGHBORS</a>
-      <a href="faq.html" aria-current="page">FAQ</a>
-      <a href="mailto:contact@marylandmesh.org">CONTACT</a>
+      <a href="index.html" data-page="index.html">Home</a>
+      <a href="index.html#meshtastic">Meshtastic</a>
+      <a href="index.html#meshcore">MeshCore</a>
+      <details class="nav-dropdown" data-page="node-settings.html"><summary>MD Settings</summary><div class="nav-menu"><a href="node-settings.html" data-page="node-settings.html">Meshtastic MD Settings</a><a href="index.html#meshcore">MeshCore MD Settings</a></div></details>
+      <a href="index.html#network-maps">Maps</a>
+      <a href="index.html#infrastructure">Infrastructure</a>
+      <a href="community-observer.html" data-page="community-observer.html">Observer</a>
+      <a href="neighbors.html" data-page="neighbors.html">Neighbors</a>
+      <a href="faq.html" data-page="faq.html" aria-current="page">FAQ</a>
+      <a class="nav-cta" href="get-started.html" data-page="get-started.html">Get Started <span aria-hidden="true">→</span></a>
     </nav>
-  </header>
+  </div></header>
 
   <main>
     <section class="hero">
@@ -73,7 +77,7 @@
     <section class="faq-list" aria-label="Frequently asked questions">
       <details id="hosting-repeater">
         <summary>What does hosting a Maryland Mesh repeater involve?</summary>
-        <p>A repeater is a small radio and antenna placed in a useful elevated location so it can relay compatible local messages farther. Each property is different, so we would discuss the proposed equipment, location, mounting, access, and removal plan with you before anything is installed. Asking about your site does not commit you to hosting.</p>
+        <p>A repeater is a small radio and antenna placed in a useful elevated location so it can relay compatible local messages farther. Hosting and installation are free to property owners and hosts, and hosts are not expected to buy equipment. We will discuss the proposed location, mounting, access, and removal plan with you before anything is installed. Asking about your site does not commit you to hosting.</p>
       </details>
       <details>
         <summary>Does a repeater need internet, cellular service, or building power?</summary>
@@ -81,7 +85,7 @@
       </details>
       <details>
         <summary>Who installs, pays for, and maintains the equipment?</summary>
-        <p>Those details should be agreed with the property owner before an installation. We will explain the proposed equipment and responsibilities first, including installation, any costs, access, maintenance, and removal. You can ask questions without making a commitment. <a href="mailto:contact@marylandmesh.org?subject=Questions%20about%20hosting%20a%20repeater">Ask us about your site →</a></p>
+        <p>Maryland Mesh coordinates and covers the equipment and installation. There is no charge to the property owner or host, and no equipment purchase is expected. We will agree on access, maintenance, and removal details with you before installation. You can ask questions without making a commitment. <a href="mailto:contact@marylandmesh.org?subject=Questions%20about%20hosting%20a%20repeater">Ask us about your site →</a></p>
       </details>
       <details>
         <summary>How much space does a repeater need?</summary>
@@ -108,12 +112,12 @@
         <p>Choose a Meshtastic-supported device, attach its correct antenna before powering it on, and use the Meshtastic app or a computer to configure it. Device setup varies by model, so follow the instructions for your exact hardware. <a href="get-started.html">See our getting-started guide →</a></p>
       </details>
       <details>
-        <summary>What does “LongFast · US frequency slot 20” mean?</summary>
-        <p><strong>Maryland Mesh’s common public radio settings are the US region, LongFast, and frequency slot 20</strong> (906.875 MHz). Slot 20 is a radio frequency slot; it is not Meshtastic’s primary channel number, which is channel 0. Private or specialized groups may share different channel details, so check with the group before changing your node. <a href="https://meshtastic.org/docs/getting-started/joining-your-local-mesh/" target="_blank" rel="noopener noreferrer">See the official local-mesh guide →</a></p>
+        <summary>What settings should I use for Maryland Mesh?</summary>
+        <p><strong>Use the US region, LongFast modem preset, and primary public channel 0.</strong> The modem preset manages the radio frequency automatically. Private or specialized groups may share different channel details, so check with the group before changing your node. <a href="https://meshtastic.org/docs/getting-started/joining-your-local-mesh/" target="_blank" rel="noopener noreferrer">See the official local-mesh guide →</a></p>
       </details>
       <details>
         <summary>Why can’t my node hear nearby nodes?</summary>
-        <p>Nodes need compatible region, modem preset, frequency slot, and channel settings. They also need to be within radio reach, directly or through other relaying nodes. Check the antenna connection and compare your settings with the local group. <a href="node-settings.html">Review node settings →</a></p>
+        <p>Nodes need compatible region, modem preset, and channel settings. They also need to be within radio reach, directly or through other relaying nodes. Check the antenna connection and compare your settings with the local group. <a href="node-settings.html">Review node settings →</a></p>
       </details>
       <details>
         <summary>How far will a Meshtastic node reach?</summary>
@@ -136,8 +140,6 @@
     <aside class="callout"><strong>Settings can change:</strong> the quick-look reflects the current Maryland Mesh starting recommendation. Confirm local settings before changing your node, and check official Meshtastic documentation for firmware and device-specific instructions.</aside>
   </main>
 
-  <footer>MARYLAND MESH · COMMUNITY-POWERED · OPEN KNOWLEDGE
-    <p class="trademark-note">Meshtastic® and the Meshtastic logo are trademarks of Meshtastic LLC. Maryland Mesh is an independent community site and is not affiliated with or endorsed by the Meshtastic project. <a href="https://meshtastic.org/docs/legal/licensing-and-trademark/" target="_blank" rel="noopener noreferrer">Trademark details</a>.</p>
-  </footer>
+  <footer class="site-footer"><div class="wrap"><p class="footer-label">MARYLAND COMMUNITY NETWORK · COMMUNITY-POWERED · LONG RANGE</p><p class="footer-note">Meshtastic® and the Meshtastic logo are trademarks of Meshtastic LLC. Maryland Mesh is an independent community site and is not affiliated with or endorsed by the Meshtastic project. <a href="https://meshtastic.org/docs/legal/licensing-and-trademark/" target="_blank" rel="noopener noreferrer">Trademark details</a>.</p></div></footer>
 </body>
 </html>
